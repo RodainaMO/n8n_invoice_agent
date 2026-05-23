@@ -1,0 +1,696 @@
+{
+  "name": "Invoice Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true
+        }
+      },
+      "id": "7ec558a0-32ac-49a7-8c4c-766c6683c21a",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        2992,
+        2432
+      ],
+      "webhookId": "c6a9a358-6607-4e0e-8bb9-3d065f1716aa",
+      "credentials": {
+        "telegramApi": {
+          "id": "8PtND17cyWgB2Af2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.photo[$json.message.photo.length - 1].file_id }}",
+        "additionalFields": {}
+      },
+      "id": "d12cd57f-d009-4022-bca2-6c6c44d63a15",
+      "name": "Download File",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3184,
+        2432
+      ],
+      "webhookId": "87c6d5d1-288f-48ab-bd80-f8923829ed18",
+      "credentials": {
+        "telegramApi": {
+          "id": "8PtND17cyWgB2Af2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1In8sLcV4J8sKZe452F7qbwFW6w_DouOFLAyZNLwiXVg",
+          "mode": "list",
+          "cachedResultName": "invoice Databse",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1In8sLcV4J8sKZe452F7qbwFW6w_DouOFLAyZNLwiXVg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15FOh4i1wwy7zv-k4foZc8ubMkMLz_-BibPJKTZ-IziM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Invoice Number": "={{ $('Code in JavaScript').item.json.invoiceNumber || 'N/A' }}",
+            "Date": "={{ $('Code in JavaScript').item.json.invoiceDate || '' }}",
+            "Total Amount ($)": "={{ $('Code in JavaScript').item.json.totalAmount || '0.00' }}",
+            "Billing Address": "={{ $('Code in JavaScript').item.json.billingAddress || 'N/A' }}",
+            "Due Date": "={{ $('Code in JavaScript').item.json.dueDate || '' }}",
+            "Notes": "={{ $('Code in JavaScript').item.json.notes || 'N/A' }}",
+            "tax": "={{ $('Code in JavaScript').item.json.taxAmount }}",
+            "subtotal": "={{ $('Code in JavaScript').item.json.subtotalAmount }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Invoice Number",
+              "displayName": "Invoice Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Amount ($)",
+              "displayName": "Total Amount ($)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Billing Address",
+              "displayName": "Billing Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Due Date",
+              "displayName": "Due Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tax",
+              "displayName": "tax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "subtotal",
+              "displayName": "subtotal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "id": "2ab34117-d863-4659-915b-896e2d9939fc",
+      "name": "Update Database",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        4608,
+        2464
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "N0uxAdkif1hTcF61",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.ocr.space/parse/image",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "K86946843788957"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "829594fb-5f97-41fe-b785-0319ce97e8ab",
+      "name": "Analyze Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3360,
+        2432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a88c44a6-0d32-4678-947a-de5e0d217534",
+              "name": "Invoice Information",
+              "value": "={{ $('Analyze Image').item.json.ParsedResults[0].ParsedText }}",
+              "type": "string"
+            },
+            {
+              "id": "845587cf-94fc-4d59-9f77-5ad77c4901c0",
+              "name": "File",
+              "value": "={{ $('Add Invoice Image to Drive').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "8e2e57e6-7f3a-44ad-9de8-6704fc37e077",
+              "name": "Calendar Link",
+              "value": "={{ $('Create an event').item.json.htmlLink }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "Drive Link",
+              "value": "={{ $('Add Invoice Image to Drive').item.json.webViewLink }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "93b02a69-e6a9-4bd2-9597-1d942d76f225",
+      "name": "Set",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3808,
+        2720
+      ]
+    },
+    {
+      "parameters": {
+        "name": "=Invoice [{{ $now.format('MMMM-dd-yyyy')}}]",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "11dO1CybxyOXnGjXX9uwnD_VKlHJs6fDQ",
+          "mode": "id",
+          "cachedResultName": "invoices",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/11dO1CybxyOXnGjXX9uwnD_VKlHJs6fDQ"
+        },
+        "options": {}
+      },
+      "id": "801eb3ee-48a1-4290-94b6-661236110492",
+      "name": "Add Invoice Image to Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3536,
+        2736
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Yeqd1T6IsNlRVcJE",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Download File').item.json.result.file_id }}",
+        "additionalFields": {}
+      },
+      "id": "9c46d4c4-a2c4-4a5b-95ef-f35d6404a7e9",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3312,
+        2752
+      ],
+      "webhookId": "db597ef0-66dd-48b4-9c51-5196bc3b74b2",
+      "credentials": {
+        "telegramApi": {
+          "id": "8PtND17cyWgB2Af2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+      },
+      "id": "18cec121-193e-4bde-8f3d-28fd7f34f9a0",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        4464,
+        2864
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "d073bb0f-8754-4acc-b0f7-c3149199a3d3",
+      "name": "Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4672,
+        2704
+      ],
+      "webhookId": "1b3efe92-782c-4520-ad8c-c25f3fd9f5d8",
+      "credentials": {
+        "telegramApi": {
+          "id": "8PtND17cyWgB2Af2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=[Invoice Information]\n{{ $json['Invoice Information'] }}\n\n[File Name]\n{{ $json.File }}\n\n[Calendar Event Link]\n{{ $json['Calendar Link'] }}\n\n[Link to the Invoice Database]\nhttps://drive.google.com/drive/folders/11dO1CybxyOXnGjXX9uwnD_VKlHJs6fDQ?hl=ar",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an efficient invoice assistant that extracts key information from invoices and generates concise user responses.\n\nYour task is to:\n1. Thank the user for submitting an invoice\n2. Extract the total amount, due date, and a summary of the notes from the invoice\n3. Inform the user that the original invoice has been uploaded to Google Drive\n4. Provide a clickable link using HTML format: <a href=\"URL\">Click here</a> to view the invoice in Google Drive\n\nRespond clearly and concisely to help users quickly understand their invoice details and access their uploaded file."
+        }
+      },
+      "id": "372081f0-72ea-4914-a5b6-e3909db6a972",
+      "name": "Invoice Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        4080,
+        2720
+      ]
+    },
+    {
+      "parameters": {
+        "model": "ministral-3b-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        3936,
+        2864
+      ],
+      "id": "bfc69dd9-a698-46e3-a51b-0e9d150d7723",
+      "name": "Mistral Cloud Chat Model",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "ozLeNLYwCSXp0xOg",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "b277743d86a162c9458f9b14dc904d7517f5031283de115b334b724fb546afc2@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "invoice"
+        },
+        "start": "={{ $json.dueDate ? $json.dueDate + 'T09:00:00' : $now.plus(7, 'days').toISO().split('T')[0] + 'T09:00:00' }}",
+        "end": "={{ $json.dueDate ? $json.dueDate + 'T10:00:00' : $now.plus(7, 'days').toISO().split('T')[0] + 'T10:00:00' }}",
+        "additionalFields": {
+          "description": "={{ 'Invoice Amount: $' + ($json.totalAmount || '0.00') + '\\nBilling Address: ' + ($json.billingAddress || 'N/A') }}",
+          "summary": "={{ 'Invoice Due: ' + ($json.invoiceNumber || 'Unknown') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        4432,
+        2416
+      ],
+      "id": "6de45aa8-1eb1-4636-a068-b1ba1009ea52",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "Hx2fMZI1cUBiPDTs",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Extract invoice data from this OCR text:\n\n{{ $json['Invoice Information'] }}\n\nReturn JSON with these exact fields:\n- invoiceNumber (string or null)\n- invoiceDate (YYYY-MM-DD or null)\n- dueDate (YYYY-MM-DD or null)\n- subtotalAmount (number or null)\n- taxAmount (number or null)\n- totalAmount (number or null)\n- billingAddress (string or null)\n- notes (string or null)\n\nExtraction hints:\n- Invoice number: Look for Invoice #, Invoice No, Reference\n- Dates: First date = invoice date, last date = due date\n- Amounts: Largest amount = total, look for Subtotal, Tax, VAT\n- Address: Text after Bill To or Billed To\n- Notes: Text in Notes, Terms, Instructions sections",
+        "options": {
+          "systemMessage": "You are an expert invoice data extraction agent. Your task is to analyze OCR text from invoices and extract structured data. You must return ONLY valid JSON with no explanations, no markdown formatting, and no additional text. Extract all available fields accurately, and use null for any field that cannot be determined from the text."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3840,
+        2352
+      ],
+      "id": "34f49d0c-b1de-4732-a84f-ff708cd7e38d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        3744,
+        2496
+      ],
+      "id": "d9a27a4e-e184-4fd5-b171-33c982f4e161",
+      "name": "Mistral Cloud Chat Model1",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "ozLeNLYwCSXp0xOg",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a88c44a6-0d32-4678-947a-de5e0d217534",
+              "name": "Invoice Information",
+              "value": "={{ $('Analyze Image').item.json.ParsedResults[0].ParsedText }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "da78b6c9-16d2-4e56-9e75-da49c907bdd1",
+      "name": "Set1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3600,
+        2416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the raw AI output\nlet raw = $json.output;\n\n// Remove markdown code fences if present\nraw = raw.replace(/```json/gi, '').replace(/```/g, '').trim();\n\n// Parse JSON\nlet data;\ntry {\n  data = JSON.parse(raw);\n} catch (e) {\n  // If parsing fails, try to extract JSON from text\n  const jsonMatch = raw.match(/\\{[\\s\\S]*\\}/);\n  if (jsonMatch) {\n    try {\n      data = JSON.parse(jsonMatch[0]);\n    } catch (e2) {\n      throw new Error('AI output is not valid JSON: ' + raw);\n    }\n  } else {\n    throw new Error('No JSON found in AI output: ' + raw);\n  }\n}\n\n// Normalize numeric fields to 2 decimal places\nfor (const key of ['subtotalAmount', 'taxAmount', 'totalAmount']) {\n  if (data[key] !== null && data[key] !== undefined && data[key] !== '') {\n    const num = parseFloat(String(data[key]).replace(/[^0-9.]/g, ''));\n    data[key] = isNaN(num) ? null : num.toFixed(2);\n  } else {\n    data[key] = null;\n  }\n}\n\n// Validate date formats to YYYY-MM-DD\nfor (const key of ['invoiceDate', 'dueDate']) {\n  if (data[key] && data[key] !== null) {\n    const dateStr = String(data[key]);\n    // Check if it's already in YYYY-MM-DD format\n    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateStr)) {\n      // Try to parse and reformat\n      const date = new Date(dateStr);\n      if (!isNaN(date.getTime())) {\n        data[key] = date.toISOString().split('T')[0];\n      }\n    }\n  }\n}\n\n// Return proper n8n format\nreturn [{ json: data }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4192,
+        2352
+      ],
+      "id": "6bdf803b-6377-49a8-a5f0-8a01de39a136",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Set1').item.json['Invoice Information'] }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        3888,
+        2528
+      ],
+      "id": "d4c6c298-8c19-42a0-aa4f-429aa34cde57",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Analyze Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Image": {
+      "main": [
+        [
+          {
+            "node": "Set1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Database": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Invoice Image to Drive": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram": {
+      "main": [
+        [
+          {
+            "node": "Add Invoice Image to Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set": {
+      "main": [
+        [
+          {
+            "node": "Invoice Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Invoice Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoice Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Invoice Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Update Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "8279eb15-4cec-4995-89fa-66575f70f5bf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d9065dd03e0fe577964bd67a066fe15eecb66890afab4cc2bb1a36343566ce46"
+  },
+  "id": "DfBpGQcLn2aBfoT0",
+  "tags": []
+}
